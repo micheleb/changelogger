@@ -480,6 +480,7 @@ export class ChangelogServer {
   start(): void {
     const server = Bun.serve({
       port: this.config.port,
+      hostname: process.env.HOST,
       fetch: (request) => this.handleRequest(request),
     });
 
